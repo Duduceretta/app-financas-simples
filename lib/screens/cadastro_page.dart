@@ -25,7 +25,6 @@ class _CadastroPageState extends State<CadastroPage> {
   final LancamentoService _service = LancamentoService();
   final CategoriaService _categoriaService = CategoriaService();
 
-  // FORMATADOR DINÂMICO PARA O CAMPO DE VALOR
   final CurrencyTextInputFormatter _formatter = CurrencyTextInputFormatter.currency(
     locale: 'pt_BR',
     symbol: '',
@@ -55,7 +54,6 @@ class _CadastroPageState extends State<CadastroPage> {
 
   void _salvarLancamento() async {
     if (_formKey.currentState!.validate()) {
-      // Pega o valor não formatado do formatador
       double valorTratado = _formatter.getUnformattedValue().toDouble();
 
       if(valorTratado <= 0) {
@@ -179,7 +177,7 @@ class _CadastroPageState extends State<CadastroPage> {
                     ),
                     const SizedBox(height: 32),
 
-                    // --- VALOR (AGORA COM FORMATAÇÃO EM TEMPO REAL) ---
+                    // --- VALOR ---
                     TextFormField(
                       controller: _valorController,
                       keyboardType: TextInputType.number,
@@ -218,7 +216,7 @@ class _CadastroPageState extends State<CadastroPage> {
                     ),
                     const SizedBox(height: 24),
 
-                    // --- CATEGORIA (Dropdown Provisório) ---
+                    // --- CATEGORIA ---
                     StreamBuilder<List<Categoria>>(
                       stream: _categoriaService.escutarCategorias(),
                       builder: (context, snapshot) {
@@ -228,7 +226,6 @@ class _CadastroPageState extends State<CadastroPage> {
                         
                         final categoriasDoBanco = snapshot.data ?? [];
                         
-                        // Se não houver categorias, mostra um aviso
                         if (categoriasDoBanco.isEmpty) {
                             return const Padding(
                               padding: EdgeInsets.symmetric(vertical: 8.0),
@@ -236,7 +233,6 @@ class _CadastroPageState extends State<CadastroPage> {
                             );
                         }
                         
-                        // Se for a primeira vez carregando e _categoriaSelecionadaId for nulo, seleciona a primeira da lista
                         if (_categoriaSelecionadaId == null && categoriasDoBanco.isNotEmpty) {
                              _categoriaSelecionadaId = categoriasDoBanco.first.id;
                         }
@@ -253,7 +249,6 @@ class _CadastroPageState extends State<CadastroPage> {
                             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
                           ),
                           icon: const Icon(Icons.arrow_drop_down),
-                          // Mapeia a lista do banco de dados para os itens do Dropdown
                           items: categoriasDoBanco.map((cat) {
                              Color corFundo = Color(int.parse(cat.corHex));
                              Color corIcone = corFundo.withValues(alpha: 1.0, red: corFundo.r * 0.5, green: corFundo.g * 0.5, blue: corFundo.b * 0.5);
@@ -331,14 +326,14 @@ class _CadastroPageState extends State<CadastroPage> {
         ],
       ),
       
-      // --- BOTTOM NAVIGATION BAR INCLUÍDA AQUI TAMBÉM ---
+      // --- BOTTOM NAVIGATION BAR ---
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 1, // Fixado como 1 (Transações) já que estamos criando uma transação
+        currentIndex: 1,
         onTap: (index) {
           if (index == 0) {
-            Navigator.pushReplacementNamed(context, '/'); // Vai pro Dashboard
+            Navigator.pushReplacementNamed(context, '/');
           } else if (index == 2) {
-             Navigator.pushReplacementNamed(context, '/categorias'); // Vai para as Categorias
+             Navigator.pushReplacementNamed(context, '/categorias');
           }
         },
         type: BottomNavigationBarType.fixed,

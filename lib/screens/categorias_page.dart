@@ -13,7 +13,6 @@ class CategoriasPage extends StatefulWidget {
 class _CategoriasPageState extends State<CategoriasPage> {
   final CategoriaService _service = CategoriaService();
 
-  // Helper para converter a string Hex do banco (ex: "0xFF85F6E5") de volta para Color
   Color _corDeHex(String hexString) {
     return Color(int.parse(hexString));
   }
@@ -35,7 +34,7 @@ class _CategoriasPageState extends State<CategoriasPage> {
         centerTitle: true,
       ),
       
-      // GRID VIEW REATIVO AO BANCO DE DADOS
+      // GRID VIEW
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         child: StreamBuilder<List<Categoria>>(
@@ -54,7 +53,6 @@ class _CategoriasPageState extends State<CategoriasPage> {
                 mainAxisSpacing: 16,
                 childAspectRatio: 0.95,
               ),
-              // +1 para o botão de "Nova Categoria" no final
               itemCount: categorias.length + 1,
               itemBuilder: (context, index) {
                 if (index == categorias.length) {
@@ -67,7 +65,7 @@ class _CategoriasPageState extends State<CategoriasPage> {
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 2, // 2 é o índice de "Categorias"
+        currentIndex: 2,
         onTap: (index) {
           if (index == 0) {
             Navigator.pushReplacementNamed(context, '/');
@@ -114,7 +112,7 @@ class _CategoriasPageState extends State<CategoriasPage> {
     }
   }
 
-  // --- WIDGET DO CARD DA CATEGORIA REAL ---
+  // --- WIDGET DO CARD DA CATEGORIA ---
   Widget _buildCategoryCard(Categoria categoria) {
     Color corFundo = _corDeHex(categoria.corHex);
     Color corIcone = Color.fromRGBO(
@@ -126,7 +124,6 @@ class _CategoriasPageState extends State<CategoriasPage> {
 
     return InkWell(
       onTap: () {
-        // Envia a categoria atual para a tela de formulário
         Navigator.push(context, MaterialPageRoute(
           builder: (context) => NovaCategoriaPage(categoriaToEdit: categoria),
         ));
@@ -148,7 +145,6 @@ class _CategoriasPageState extends State<CategoriasPage> {
                   Container(
                     width: 56, height: 56,
                     decoration: BoxDecoration(color: corFundo, shape: BoxShape.circle),
-                    // Transforma o código int salvo no banco de volta em IconData
                     child: Icon(IconData(categoria.iconeCode, fontFamily: 'MaterialIcons'), color: corIcone, size: 28),
                   ),
                   const SizedBox(height: 12),
@@ -161,7 +157,7 @@ class _CategoriasPageState extends State<CategoriasPage> {
               child: IconButton(
                 icon: const Icon(Icons.delete_outline, size: 20),
                 color: Colors.grey[400],
-                onPressed: () => _confirmarExclusao(context, categoria), // <-- ACIONA O POPUP
+                onPressed: () => _confirmarExclusao(context, categoria),
               ),
             ),
           ],
@@ -173,7 +169,7 @@ class _CategoriasPageState extends State<CategoriasPage> {
   // --- CARD "NOVA CATEGORIA" ---
   Widget _buildAddCategoryCard(ColorScheme colorScheme, BuildContext context) {
     return InkWell(
-      onTap: () => Navigator.pushNamed(context, '/nova_categoria'), // Navega para a tela de criação
+      onTap: () => Navigator.pushNamed(context, '/nova_categoria'),
       borderRadius: BorderRadius.circular(24),
       child: Container(
         decoration: BoxDecoration(

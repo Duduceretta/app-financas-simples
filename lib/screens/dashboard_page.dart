@@ -69,7 +69,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ],
       ),
       
-      // --- STREAMBUILDER AGORA ENVOLVE O BODY PARA CALCULAR O SALDO ---
       body: StreamBuilder<List<Lancamento>>(
         stream: _service.escutarLancamentos(),
         builder: (context, snapshot) {
@@ -96,7 +95,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // CARD DE SALDO
                   Card(
                     elevation: 1,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -108,7 +106,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           Text("SALDO ATUAL", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 1.2, color: Colors.grey[700])),
                           const SizedBox(height: 8),
                           Text(
-                            saldoFormatado, // Saldo real aplicado aqui!
+                            saldoFormatado,
                             style: TextStyle(fontSize: 34, color: colorScheme.primary, fontWeight: FontWeight.bold),
                           ),
                         ],
@@ -144,7 +142,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 children: [
                                   TransactionCard(
                                     transacao: tx,
-                                    onDelete: () => _confirmarExclusao(context, tx), // Passando a ação da lixeira
+                                    onDelete: () => _confirmarExclusao(context, tx),
                                   ),
                                   if (index < lancamentos.length - 1)
                                     Divider(height: 1, color: Colors.grey[200]),

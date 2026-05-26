@@ -3,8 +3,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'database/app_database.dart';
 import 'screens/dashboard_page.dart';
 import 'screens/cadastro_page.dart';
-import 'screens/categorias_page.dart'; // <-- Nova importação
-import 'screens/nova_categoria_page.dart'; // <-- Nova importação
+import 'screens/categorias_page.dart';
+import 'screens/nova_categoria_page.dart';
 import 'themes/app_theme.dart';
 
 final db = AppDatabase();

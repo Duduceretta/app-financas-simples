@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../database/app_database.dart';
-import '../services/categoria_service.dart'; // Importando o Service corretamente
+import '../services/categoria_service.dart';
 
 class TransactionCard extends StatelessWidget {
   final Lancamento transacao;
@@ -16,22 +16,19 @@ class TransactionCard extends StatelessWidget {
     final dateFormatter = DateFormat('dd/MM/yyyy', 'pt_BR');
     final currencyFormatter = NumberFormat.simpleCurrency(locale: 'pt_BR');
     
-    final CategoriaService categoriaService = CategoriaService(); // Instância do Service
+    final CategoriaService categoriaService = CategoriaService();
 
     Color amountColor = transacao.isReceita ? const Color(0xFF007166) : colorScheme.error;
     String amountPrefix = transacao.isReceita ? "+" : "-";
 
     return FutureBuilder<Categoria?>(
-      // Chamando a lógica que agora está isolada no Service
       future: categoriaService.buscarCategoriaPorId(transacao.categoriaId),
       builder: (context, snapshot) {
         
-        // VISUAL PADRÃO (Enquanto carrega OU se a categoria foi excluída)
         IconData icone = Icons.help_outline;
         Color iconeBgColor = Colors.grey.shade200;
         Color corIcone = Colors.grey.shade500;
 
-        // SE ENCONTROU A CATEGORIA NO BANCO, aplica as cores reais
         if (snapshot.hasData && snapshot.data != null) {
           final cat = snapshot.data!;
           icone = IconData(cat.iconeCode, fontFamily: 'MaterialIcons');

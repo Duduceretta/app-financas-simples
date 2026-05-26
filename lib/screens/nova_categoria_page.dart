@@ -17,13 +17,11 @@ class _NovaCategoriaPageState extends State<NovaCategoriaPage> {
   final _nomeController = TextEditingController();
   final CategoriaService _service = CategoriaService();
 
-  // Opções de cores (Mais opções adicionadas)
   final List<String> _opcoesCoresHex = [
     "0xFFFFDCC6", "0xFF85F6E5", "0xFFDEE0FF", "0xFFFFDAD6", "0xFFE3E1EA",
     "0xFFFFD54F", "0xFF81C784", "0xFF64B5F6", "0xFFE57373", "0xFFF06292"
   ];
   
-  // Opções de ícones
   final List<IconData> _opcoesIcones = [
     Icons.category, Icons.restaurant, Icons.directions_car, Icons.home,
     Icons.medical_services, Icons.movie, Icons.shopping_cart, Icons.fitness_center,
@@ -36,7 +34,6 @@ class _NovaCategoriaPageState extends State<NovaCategoriaPage> {
   @override
   void initState() {
     super.initState();
-    // Se o usuário clicou para EDITAR, preenchemos os dados da categoria nos controladores!
     if (widget.categoriaToEdit != null) {
       _nomeController.text = widget.categoriaToEdit!.nome;
       _corSelecionadaHex = widget.categoriaToEdit!.corHex;
@@ -47,9 +44,7 @@ class _NovaCategoriaPageState extends State<NovaCategoriaPage> {
   void _salvar() async {
     if (_formKey.currentState!.validate()) {
       
-      // VERIFICA SE É EDIÇÃO OU CRIAÇÃO
       if (widget.categoriaToEdit != null) {
-        // Modo Edição: Cria um objeto Categoria completo com o ID existente
         final categoriaEditada = Categoria(
           id: widget.categoriaToEdit!.id,
           nome: _nomeController.text,
@@ -58,7 +53,6 @@ class _NovaCategoriaPageState extends State<NovaCategoriaPage> {
         );
         await _service.atualizarCategoria(categoriaEditada);
       } else {
-        // Modo Criação: Cria via Companion (Drift gera o ID)
         final novaCategoria = CategoriasCompanion(
           nome: drift.Value(_nomeController.text),
           corHex: drift.Value(_corSelecionadaHex),
